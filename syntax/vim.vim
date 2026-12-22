@@ -78,7 +78,7 @@ endif
 #
 # Make sure to update `HelpTopic()` in:
 #
-#     ~/.vim/pack/mine/opt/doc/autoload/doc/mapping.vim
+#     ~/.config/vim/pack/mine/opt/doc/autoload/doc/mapping.vim
 #}}}
 
 # TODO: Try to extract as many complex regexes into importable items.
@@ -3205,7 +3205,7 @@ execute 'syntax match vi9DataTypeCast'
     .. ' /<\%('
     ..         'any\|blob\|bool\|channel\|float\|func\|job\|number\|string\|void'
     # user type
-    ..         '\|\u\w*'
+    ..         '\|\%(ScriptCmd\|Cmd\)\@!\u\w*'
     .. '\)>/'
 
 # support `:help type-casting` for composite types
