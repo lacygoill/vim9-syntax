@@ -3205,7 +3205,7 @@ execute 'syntax match vi9DataTypeCast'
     .. ' /<\%('
     ..         'any\|blob\|bool\|channel\|float\|func\|job\|number\|string\|void'
     # user type
-    ..         '\|\%(ScriptCmd\|Cmd\)\@!\u\w*'
+    ..         '\|\%(ScriptCmd\|Cmd\|Bar\)\@!\u\w*'
     .. '\)>/'
 
 # support `:help type-casting` for composite types
