@@ -4247,19 +4247,21 @@ syntax region vi9Enum
     \ nextgroup=vi9EnumName
     \ skipwhite
 
-# TODO:
-#
-#     const _OvertimePayer: func(number, number): number
-#                                                 ^----^
-#                                                 not highlighted
-#
-# To fix this, we could include `vi9DataType` inside the `vi9Enum` region.
-# But it would wrongly highlight these as `vi9DataType`:
-#
-#     enum Month implements common.Position, common.Order, common.Text
-#                                            ^----------^  ^---------^
 syntax match vi9EnumName /\%(\<enum\s\)\@5<=\u\w*/ contained
-syntax match vi9EnumValue /\%(^\s*\|,\s*\)\@8<=\%(enddef\)\@!\a\w*\ze\%(,\|(\|\s*#\|$\)/ contained
+syntax match vi9EnumValue /\%(^\s*\|,\s*\)\@8<=\%(enddef\)\@!\a\w*\ze\%([,(<]\|\s*#\|$\)/
+    \ contained
+    \ nextgroup=vi9EnumValueTypeArgs
+# See the example at `:help enum-constructor`:
+#
+#     Words<string, string>('hello', 'world'),
+#          ^--------------^
+syntax region vi9EnumValueTypeArgs
+    \ matchgroup=vi9ValidSubType
+    \ start=/</
+    \ end=/>/
+    \ contained
+    \ contains=vi9DataTypeFuncref,vi9DataTypeListDict,vi9ValidSubType
+    \ oneline
 
 # :type
 #
