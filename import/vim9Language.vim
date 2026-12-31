@@ -179,6 +179,7 @@ const builtin_func_list: list<string> =<< trim END
     getftime
     getftype
     getimstatus
+    getinfo
     getjumplist
     getline
     getloclist
@@ -226,6 +227,9 @@ const builtin_func_list: list<string> =<< trim END
     hostname
     iconv
     id
+    image_add
+    image_discard
+    image_info
     indent
     index
     indexof
@@ -1543,7 +1547,7 @@ export const lambda_end: string = ')\ze\%(:.\{-}\)\=\s\+=>'
 
 # lambda_start {{{1
 
-export const lambda_start: string = '(\ze\%(\s*\h\w*\%([^(]\|\%(\<func\)\@4<=(\)*\|\s*\.\.\._\)\=)\%(:.\{-}\)\=\s\+=>'
+export const lambda_start: string = '(\ze\%(\s*\%(\.\.\.\)\=\h\w*\%([^(]\|\%(\<func\)\@4<=(\)*\)\=)\%(:.\{-}\)\=\s\+=>'
 
 # legacy_autoload_invalid {{{1
 
@@ -1995,6 +1999,8 @@ const option_list: list<string> =<< trim END
     imaf
     imactivatekey
     imak
+    imageprotocol
+    ipc
     imcmdline
     imc
     noimcmdline
@@ -2423,6 +2429,10 @@ const option_list: list<string> =<< trim END
     spl
     spelloptions
     spo
+    spellsecure
+    spsc
+    nospellsecure
+    nospsc
     spellsuggest
     sps
     splitbelow
@@ -2497,6 +2507,8 @@ const option_list: list<string> =<< trim END
     notgst
     tcldll
     term
+    termbackgroundwait
+    tbw
     termbidi
     tbidi
     notermbidi

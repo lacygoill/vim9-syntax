@@ -483,7 +483,7 @@ const lambda_start: string = '('
     # start a group to make the arguments optional
     .. '\%('
     # first argument
-    .. '\s*\h\w*'
+    .. '\s*\%(\.\.\.\)\=\h\w*'
     # what follows can be complex
     .. '\%('
     # for now, we just say that it's not an opening paren
@@ -495,9 +495,6 @@ const lambda_start: string = '('
     # obviously, the arguments can contain several characters;
     # so, let's repeat this group
     .. '*'
-    # Special Case: the first argument might be `..._`.
-    # It's a special case because it's not matched by `\h\w*`.
-    .. '\|' .. '\s*\.\.\._'
     # all these arguments are optional; the lambda could have none
     .. '\)\='
     .. lambda_end->substitute('\\ze', '', '')
