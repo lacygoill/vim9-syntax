@@ -4239,6 +4239,7 @@ syntax region vi9Enum
     \     vi9Continuation,
     \     vi9DataTypeListDict,
     \     vi9Declare,
+    \     vi9EnumDefBody,
     \     vi9EnumValue,
     \     vi9FuncEnd,
     \     vi9FuncHeader,
@@ -4246,6 +4247,14 @@ syntax region vi9Enum
     \     vi9Return
     \ nextgroup=vi9EnumName
     \ skipwhite
+
+# prevent `vi9EnumValue` from matching inside a method
+syntax region vi9EnumDefBody
+    \ start=/^\z(\s*\)\%(static\s\+\)\=def\>/
+    \ end=/^\z1enddef\>\ze\s*\%(#.*\)\=$/
+    \ contained
+    \ keepend
+    \ contains=TOP
 
 syntax match vi9EnumName /\%(\<enum\s\)\@5<=\u\w*/ contained
 syntax match vi9EnumValue /\%(^\s*\|,\s*\)\@8<=\%(enddef\)\@!\a\w*\ze\%([,(<]\|\s*#\|$\)/
