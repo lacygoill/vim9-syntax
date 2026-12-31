@@ -1240,7 +1240,7 @@ syntax keyword vi9Set CompilerSet contained nextgroup=vi9MayBeOptionSet skipwhit
 #}}}3
 # :cd {{{3
 
-syntax keyword vi9Cd cd lc[d] tc[d] chd[ir] lch[dir] tch[dir] contained nextgroup=vi9CdPreviousDir
+syntax keyword vi9Cd cd lc[d] tc[d] chd[ir] lch[dir] tch[dir] contained nextgroup=vi9CdDir
 
 # For `:cd`, `-` stands for the previous working directory.
 # Let's make sure it's not matched as an arithmetic operator.{{{
@@ -1253,7 +1253,8 @@ syntax keyword vi9Cd cd lc[d] tc[d] chd[ir] lch[dir] tch[dir] contained nextgrou
 #     # --^
 #     # otherwise, this would no longer be matched as a command
 #}}}
-syntax match vi9CdPreviousDir /!\=\s*-/ contained
+# Same thing for `..` which is the parent directory.
+syntax match vi9CdDir /!\=\s*\%(-\|\.\.\)/ contained
 
 # :copy / :move {{{3
 # These commands need a special treatment because of the address they receive as argument.{{{
