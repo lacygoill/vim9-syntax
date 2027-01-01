@@ -829,7 +829,6 @@ const command_name_list: list<string> =<< trim END
     defc[ompile]
     defe[r]
     delc[ommand]
-    d[elete]
     delf[unction]
     delm[arks]
     diffg[et]

@@ -1268,6 +1268,11 @@ syntax match vi9CdDir /!\=\s*\%(-\|\.\.\)/ contained
 
 syntax keyword vi9CopyMove m[ove] co[py] contained nextgroup=@vi9Range skipwhite
 
+# `:delete` {{{3
+
+syntax keyword vi9Delete d[elete] contained nextgroup=vi9DeleteRegister skipwhite
+syntax match vi9DeleteRegister @[-"*0-9a-zA-Z:.%#=*+~_/]@ contained
+
 # `:digraphs` {{{3
 
 syntax keyword vi9DigraphsCmd dig[raphs]
@@ -4426,6 +4431,7 @@ highlight default link vi9CtrlChar SpecialChar
 highlight default link vi9Declare Identifier
 highlight default link vi9DeclareHereDoc vi9Declare
 highlight default link vi9DeclareHereDocStop vi9Declare
+highlight default link vi9Delete vi9GenericCmd
 highlight default link vi9DefKey Keyword
 highlight default link vi9DictIsLiteralKey String
 highlight default link vi9DigraphsChars vi9String

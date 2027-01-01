@@ -174,6 +174,7 @@ const VARIOUS_SPECIAL_CMDS: list<string> =<< trim END
     tcd
     tchdir
     copy
+    delete
     digraphs
     doautoall
     doautocmd
