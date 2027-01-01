@@ -439,6 +439,7 @@ syntax cluster vi9IsCmd contains=
     \ vi9MarkCmd,
     \ vi9Norm,
     \ vi9ProfileCmd,
+    \ vi9Put,
     \ vi9RegistersCmd,
     \ vi9Set,
     \ vi9Subst,
@@ -1759,6 +1760,10 @@ syntax keyword vi9ProfileSubcmd continue dump file func pause start stop
 #        ...
 #}}}
 syntax match vi9ProfilePat '\S\+' contained
+
+# :put {{{3
+
+syntax keyword vi9Put pu[t] contained nextgroup=vi9RegisterNames skipwhite
 
 # :registers {{{3
 
@@ -4508,6 +4513,7 @@ highlight default link vi9PatSepZ vi9PatSep
 highlight default link vi9ProfileCmd vi9GenericCmd
 highlight default link vi9ProfilePat vi9String
 highlight default link vi9Public vi9Declare
+highlight default link vi9Put vi9GenericCmd
 highlight default link vi9RangeMark Special
 highlight default link vi9RangeNumber Number
 highlight default link vi9RangeOffset Number

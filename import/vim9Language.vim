@@ -1001,7 +1001,6 @@ const command_name_list: list<string> =<< trim END
     ptp[revious]
     ptr[ewind]
     pts[elect]
-    pu[t]
     pw[d]
     py3
     py3f[ile]

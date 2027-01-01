@@ -192,6 +192,7 @@ const VARIOUS_SPECIAL_CMDS: list<string> =<< trim END
     normal
     perl
     perldo
+    put
     python
     python3
     pythonx
