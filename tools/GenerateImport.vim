@@ -212,6 +212,7 @@ const VARIOUS_SPECIAL_CMDS: list<string> =<< trim END
     lvimgrep
     lvimgrepadd
     wincmd
+    yank
     z
 END
 

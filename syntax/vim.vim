@@ -423,6 +423,7 @@ syntax cluster vi9IsCmd contains=
     \ vi9CopyMove,
     \ vi9Declare,
     \ vi9DeclareError,
+    \ vi9Delete,
     \ vi9DigraphsCmd,
     \ vi9DoCmds,
     \ vi9Doautocmd,
@@ -446,7 +447,8 @@ syntax cluster vi9IsCmd contains=
     \ vi9UserCmdDef,
     \ vi9UserCmdExe,
     \ vi9VimGrep,
-    \ vi9Wincmd
+    \ vi9Wincmd,
+    \ vi9Yank
 
 # Problem: a token might look like a command, but be something else.{{{
 #
@@ -1270,8 +1272,7 @@ syntax keyword vi9CopyMove m[ove] co[py] contained nextgroup=@vi9Range skipwhite
 
 # `:delete` {{{3
 
-syntax keyword vi9Delete d[elete] contained nextgroup=vi9DeleteRegister skipwhite
-syntax match vi9DeleteRegister @[-"*0-9a-zA-Z:.%#=*+~_/]@ contained
+syntax keyword vi9Delete d[elete] contained nextgroup=vi9RegisterNames skipwhite
 
 # `:digraphs` {{{3
 
@@ -2181,6 +2182,10 @@ syntax keyword vi9Wincmd winc[md]
 
 syntax match vi9WincmdArgInvalid /\S\+/ contained
 execute 'syntax match vi9WincmdArg ' .. lang.wincmd_valid .. ' contained'
+
+# :yank {{{3
+
+syntax keyword vi9Yank y[ank] contained nextgroup=vi9RegisterNames skipwhite
 
 # :! {{{3
 
@@ -4341,10 +4346,7 @@ endif
 
 highlight default link vi9Error Error
 
-highlight default link vi9Abstract Special
 highlight default link vi9AutocmdEventBadCase vi9Error
-highlight default link vi9Class Keyword
-highlight default link vi9ClassGenericsDataType Type
 highlight default link vi9CollationClassErr vi9Error
 highlight default link vi9DeclareError vi9Error
 highlight default link vi9DefBangError vi9Error
@@ -4354,14 +4356,8 @@ highlight default link vi9DeprecatedLet vi9Error
 highlight default link vi9DeprecatedScopes vi9Error
 highlight default link vi9DictMayBeLiteralKey vi9Error
 highlight default link vi9DigraphsCharsInvalid vi9Error
-highlight default link vi9EnumName Type
-highlight default link vi9EnumValue Constant
-highlight default link vi9EscapeSequence Special
-highlight default link vi9Extends Keyword
 highlight default link vi9FTError vi9Error
-highlight default link vi9Implements Keyword
 highlight default link vi9IncrementError vi9Error
-highlight default link vi9Interface Keyword
 highlight default link vi9LambdaDictMissingParen vi9Error
 highlight default link vi9LegacyAutoloadInvalid vi9Error
 highlight default link vi9LegacyConcatInvalid vi9Error
@@ -4375,7 +4371,6 @@ highlight default link vi9NumberOctalWarn vi9Error
 highlight default link vi9OperError vi9Error
 highlight default link vi9PatSepErr vi9Error
 highlight default link vi9ProfileSubCmdInvalid vi9Error
-highlight default link vi9Public vi9Declare
 highlight default link vi9RangeMissingSpace vi9Error
 highlight default link vi9RangeMissingSpecifier1 vi9Error
 highlight default link vi9RangeMissingSpecifier2 vi9Error
@@ -4387,21 +4382,17 @@ highlight default link vi9SpaceAfterLegacyFuncHeader vi9Error
 highlight default link vi9SpaceExtraBetweenArgs vi9Error
 highlight default link vi9SpaceMissingBetweenArgs vi9Error
 highlight default link vi9SpaceMissingListSlice vi9Error
-highlight default link vi9Specifies Keyword
-highlight default link vi9Static vi9Declare
 highlight default link vi9StrictWhitespace vi9Error
 highlight default link vi9SubstFlagErr vi9Error
 highlight default link vi9SynCaseError vi9Error
 highlight default link vi9SynCaseError vi9Error
 highlight default link vi9SynError vi9Error
 highlight default link vi9SyncError vi9Error
-highlight default link vi9This Structure
 highlight default link vi9UserCmdAttrError vi9Error
-highlight default link vi9UserType Identifier
-highlight default link vi9UserTypeAssignment Identifier
 highlight default link vi9WincmdArgInvalid vi9Error
 
 highlight default link vi9AbbrevCmd vi9GenericCmd
+highlight default link vi9Abstract Special
 highlight default link vi9Augroup vi9GenericCmd
 highlight default link vi9AugroupNameEnd Title
 highlight default link vi9Autocmd vi9GenericCmd
@@ -4419,6 +4410,8 @@ highlight default link vi9BracketKey Delimiter
 highlight default link vi9BracketNotation Special
 highlight default link vi9BreakContinue vi9Repeat
 highlight default link vi9Cd vi9GenericCmd
+highlight default link vi9Class Keyword
+highlight default link vi9ClassGenericsDataType Type
 highlight default link vi9Comment Comment
 highlight default link vi9CommentContinuation vi9Continuation
 highlight default link vi9CommentTitle PreProc
@@ -4441,9 +4434,13 @@ highlight default link vi9DoCmds vi9Repeat
 highlight default link vi9Doautocmd vi9GenericCmd
 highlight default link vi9EchoHL vi9GenericCmd
 highlight default link vi9EchoHLNone vi9Group
+highlight default link vi9EnumName Type
+highlight default link vi9EnumValue Constant
+highlight default link vi9EscapeSequence Special
 highlight default link vi9EvalExpr vi9OperAssign
 highlight default link vi9ExSpecialCharacters vi9BracketNotation
 highlight default link vi9Export vi9Import
+highlight default link vi9Extends Keyword
 highlight default link vi9FTCmd vi9GenericCmd
 highlight default link vi9FTOption vi9SynType
 highlight default link vi9Finish vi9Return
@@ -4475,10 +4472,12 @@ highlight default link vi9HiNumber Number
 highlight default link vi9HiStartStop vi9HiTerm
 highlight default link vi9HiTerm Type
 highlight default link vi9Highlight vi9GenericCmd
+highlight default link vi9Implements Keyword
 highlight default link vi9Import Include
 highlight default link vi9ImportAs vi9Import
 highlight default link vi9ImportedScript vi9String
 highlight default link vi9Increment vi9Oper
+highlight default link vi9Interface Keyword
 highlight default link vi9IsOption PreProc
 highlight default link vi9IskSep Delimiter
 highlight default link vi9LambdaArgs vi9FuncArgs
@@ -4508,6 +4507,7 @@ highlight default link vi9PatSepR vi9PatSep
 highlight default link vi9PatSepZ vi9PatSep
 highlight default link vi9ProfileCmd vi9GenericCmd
 highlight default link vi9ProfilePat vi9String
+highlight default link vi9Public vi9Declare
 highlight default link vi9RangeMark Special
 highlight default link vi9RangeNumber Number
 highlight default link vi9RangeOffset Number
@@ -4534,6 +4534,8 @@ highlight default link vi9SetStringValue String
 highlight default link vi9ShellCmd PreProc
 highlight default link vi9SpecFile Identifier
 highlight default link vi9SpecFileMod vi9SpecFile
+highlight default link vi9Specifies Keyword
+highlight default link vi9Static vi9Declare
 highlight default link vi9String String
 highlight default link vi9StringInterpolated vi9String
 highlight default link vi9Subst vi9GenericCmd
@@ -4570,6 +4572,7 @@ highlight default link vi9SyncGroupName vi9GroupName
 highlight default link vi9SyncKey Type
 highlight default link vi9SyncNone Type
 highlight default link vi9Syntax vi9GenericCmd
+highlight default link vi9This Structure
 highlight default link vi9Todo Todo
 highlight default link vi9TryCatch Exception
 highlight default link vi9TryCatchPattern String
@@ -4588,10 +4591,13 @@ highlight default link vi9UserCmdAttrRange vi9String
 highlight default link vi9UserCmdDef Statement
 highlight default link vi9UserCmdLhs vi9UserCmdExe
 highlight default link vi9UserCmdRhsEscapeSeq vi9BracketNotation
+highlight default link vi9UserType Identifier
+highlight default link vi9UserTypeAssignment vi9OperAssign
 highlight default link vi9VimGrep vi9GenericCmd
 highlight default link vi9VimGrepPat vi9String
 highlight default link vi9Wincmd vi9GenericCmd
 highlight default link vi9WincmdArg vi9String
+highlight default link vi9Yank vi9GenericCmd
 
 if get(g:, 'vim9_syntax', {})
  ->get('builtin_functions', true)

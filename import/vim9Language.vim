@@ -1153,7 +1153,6 @@ const command_name_list: list<string> =<< trim END
     xnoreme[nu]
     xr[estore]
     xunme[nu]
-    y[ank]
     addd
 END
 
