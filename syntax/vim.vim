@@ -477,6 +477,35 @@ syntax match vi9MayBeCmd /\%(\<\h\w*\>\)\@=/
     \ contained
     \ nextgroup=vi9Global,vi9Subst
 
+# Special Case: The LHS of a mapping can look like a binary operator.{{{
+#
+#     nnoremap + -
+#              ^
+#
+# The general case below would reject this,  because it looks like the start of
+# an arithmetic expression.  Still reject assignments (`ln += 1`), because some
+# abbreviated command names are also plausible variable names.
+#
+# Order: Must come after the `:g`/`:s` rule, and before the general case.
+#}}}
+execute 'syntax match vi9MayBeCmd'
+    .. ' /\%('
+    .. '\<\%('
+    ..     'map\|smap\|[nvxoilct]m\%[ap]'
+    ..     '\|' .. 'no\%[remap]\|[nvxl]n\%[oremap]\|[oict]no\%[remap]\|snor\%[emap]'
+    ..     '\|' .. 'unm\%[ap]\|nun\%[map]\|sunm\%[ap]\|tunma\%[p]\|[vxoilc]u\%[nmap]'
+    .. '\)\>'
+    .. '!\=\s\@=\%(\s\+\%([-+*/%]\|\.\.\)\==\%(\s\|$\)\)\@!'
+    .. '\)\@=/'
+    .. ' contained'
+    .. ' nextgroup=vi9Map,vi9Unmap'
+
+# The full names are unlikely to be used as variables; accept any LHS after them.
+# This handles `nnoremap = ==`.
+syntax match vi9MayBeCmd /\%(\<\%([nvxoilcts]\=\%(nore\)\=map\)\>\s\@=\)\@=/
+    \ contained
+    \ nextgroup=vi9Map
+
     # General case
     # Order: Must come after the previous rule handling the special case.
     execute 'syntax match vi9MayBeCmd'
@@ -1769,8 +1798,7 @@ syntax keyword vi9Put pu[t] contained nextgroup=vi9RegisterNames skipwhite
 
 # We want to match  a register name so that it's  not conflated with something
 # else (e.g. in `registers "`, `"` is not the start of a string).
-syntax keyword vi9RegistersCmd reg[isters] nextgroup=vi9RegisterNames contained skipwhite
-syntax keyword vi9RegistersCmd di[splay] nextgroup=vi9RegisterNames contained skipwhite
+syntax keyword vi9RegistersCmd reg[isters] di[splay] nextgroup=vi9RegisterNames contained skipwhite
 syntax match vi9RegisterNames /[-"*+.:%#/=0-9a-z]\+/ nextgroup=vi9RegisterNames contained skipwhite
 
 # :substitute {{{3
